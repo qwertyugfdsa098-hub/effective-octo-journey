@@ -1,0 +1,122 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
+
+:root {
+  --bg: #f4f7f8;
+  --surface: #ffffff;
+  --text: #263238;
+  --muted: #607078;
+  --primary: #176b70;
+  --primary-dark: #104c50;
+  --accent: #d7a86e;
+  --border: #e1e8e9;
+  --shadow: 0 12px 30px rgba(25, 55, 60, .08);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Cairo", Tahoma, Arial, sans-serif;
+  line-height: 1.9;
+  font-size: 16px;
+}
+.hero {
+  color: white;
+  background: linear-gradient(135deg, #104c50, #19777a 65%, #2b9290);
+  padding: 18px 6vw 72px;
+}
+.topbar {
+  max-width: 1100px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+.brand { font-weight: 800; font-size: 1.15rem; margin-left: auto; }
+.topbar a { color: #e9ffff; text-decoration: none; font-weight: 600; }
+.topbar a:hover { color: var(--accent); }
+.theme-btn, .primary-btn {
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 18px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .2s, background .2s;
+}
+.theme-btn { color: white; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.35); }
+.primary-btn { color: var(--primary-dark); background: #fff; margin-top: 12px; }
+.theme-btn:hover, .primary-btn:hover { transform: translateY(-2px); }
+.hero-content { max-width: 900px; margin: 65px auto 0; text-align: center; }
+.eyebrow { color: #f3d5b2; font-weight: 700; letter-spacing: 1px; }
+h1 { font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.35; margin: 12px 0; }
+.hero-content > p { color: #e3f4f2; font-size: 1.1rem; }
+.welcome-message { min-height: 30px; font-weight: 700; color: #ffe0b9 !important; }
+.container { width: min(1100px, 90%); margin: -35px auto 55px; position: relative; }
+.student-card {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  background: var(--surface);
+  padding: 22px;
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  margin-bottom: 25px;
+}
+.student-card div { display: flex; flex-direction: column; gap: 3px; }
+.student-card span { color: var(--muted); font-size: .88rem; }
+.student-card strong { color: var(--primary-dark); }
+.content-card {
+  background: var(--surface);
+  padding: clamp(22px, 4vw, 36px);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  margin: 22px 0;
+  border: 1px solid var(--border);
+}
+h2 { color: var(--primary); font-size: 1.55rem; margin: 0 0 12px; }
+h3 { margin: 5px 0; color: var(--primary-dark); }
+.content-card p { margin: 0; color: var(--muted); }
+.feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
+.feature { background: #f0f7f6; padding: 20px; border-radius: 13px; border: 1px solid #dcebea; }
+.feature p { font-size: .94rem; }
+.feature-icon { font-size: 1.8rem; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; margin-top: 16px; min-width: 560px; }
+th, td { padding: 13px 15px; border: 1px solid var(--border); text-align: right; }
+thead th { background: var(--primary); color: white; }
+tbody th { background: #edf5f4; color: var(--primary-dark); }
+tbody tr:nth-child(even) td { background: #f8fbfb; }
+.references ul { margin-bottom: 0; color: var(--muted); }
+footer { text-align: center; background: #103f43; color: #e5f1f0; padding: 22px 15px; font-size: .9rem; }
+footer p { margin: 3px; }
+
+body.dark {
+  --bg: #172326;
+  --surface: #223236;
+  --text: #edf5f4;
+  --muted: #c0d0d0;
+  --primary: #8bd2cc;
+  --primary-dark: #b5e5df;
+  --border: #3b5054;
+  --shadow: 0 12px 30px rgba(0,0,0,.18);
+}
+body.dark .feature, body.dark tbody th { background: #2b4144; border-color: var(--border); }
+body.dark tbody tr:nth-child(even) td { background: #263a3e; }
+body.dark .student-card strong, body.dark h3 { color: var(--primary-dark); }
+
+@media (max-width: 760px) {
+  .topbar { gap: 12px; }
+  .brand { width: 100%; }
+  .hero-content { margin-top: 42px; }
+  .student-card { grid-template-columns: repeat(2, 1fr); }
+  .feature-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 420px) {
+  .topbar a { font-size: .9rem; }
+  .student-card { grid-template-columns: 1fr 1fr; padding: 16px; }
+  body { font-size: 15px; }
+}
